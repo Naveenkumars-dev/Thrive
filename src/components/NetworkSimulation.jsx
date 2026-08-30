@@ -313,17 +313,29 @@ export default function NetworkSimulation({ simulation }) {
   }
 
   return (
-    <section id="simulation" className="py-20 sm:py-28 relative">
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(56,189,248,0.05)_0%,transparent_50%)]" />
+    <section id="simulation" className="section-padding relative">
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(56,189,248,0.08)_0%,transparent_50%)]" />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
-            Your Data Is Travelling
-          </h2>
-          <p className="text-cyber-muted max-w-xl mx-auto">
-            Enter an action and watch the simulated journey of your data through the network.
-          </p>
+        <div className="text-center mb-16">
+          <motion.h2
+            className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+          >
+            Your Data Is <span className="gradient-text">Travelling</span>
+          </motion.h2>
+          <motion.p
+            className="text-lg text-cyber-muted max-w-2xl mx-auto leading-relaxed"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+          >
+            Enter an action and watch the simulated journey of your data through the network infrastructure.
+          </motion.p>
         </div>
 
         <div className="glass-card p-6 sm:p-8 mb-8 card-animate animate-fade-in">

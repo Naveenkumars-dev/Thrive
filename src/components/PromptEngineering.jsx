@@ -56,22 +56,40 @@ const itemVariants = {
 
 export default function PromptEngineering() {
   return (
-    <section id="prompt-engineering" className="py-20 sm:py-28 relative">
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom,rgba(129,140,248,0.05)_0%,transparent_50%)]" />
+    <section id="prompt-engineering" className="section-padding relative">
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom,rgba(129,140,248,0.08)_0%,transparent_50%)]" />
 
       <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-cyber-accent/30 text-cyber-accent text-xs mb-4">
-            <Sparkles className="w-3 h-3" />
+          <motion.div
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-cyber-accent/30 text-cyber-accent text-sm mb-6"
+            initial={{ opacity: 0, y: -10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+          >
+            <Sparkles className="w-4 h-4" />
             Prompt Engineering
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
-            Behind the Prompt
-          </h2>
-          <p className="text-cyber-muted max-w-2xl mx-auto">
+          </motion.div>
+          <motion.h2
+            className="text-4xl sm:text-5xl font-bold text-white mb-6"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+          >
+            Behind the <span className="gradient-text">Prompt</span>
+          </motion.h2>
+          <motion.p
+            className="text-lg text-cyber-muted max-w-2xl mx-auto leading-relaxed"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+          >
             See how iterative prompt engineering transformed a vague question into
             structured data that powers this visualization.
-          </p>
+          </motion.p>
         </div>
 
         <motion.div

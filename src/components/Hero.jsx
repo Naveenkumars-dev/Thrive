@@ -136,12 +136,12 @@ export default function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.1 }}
         >
-          <span className="text-white glow-text">INVISIBLE</span>
-          <span className="text-cyber-glow glow-text">NET</span>
+          <span className="text-white">INVISIBLE</span>
+          <span className="gradient-text">NET</span>
         </motion.h1>
 
         <motion.p
-          className="text-xl sm:text-2xl text-cyber-glow/80 font-medium mb-6"
+          className="text-xl sm:text-2xl text-cyber-glow/90 font-medium mb-6"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2 }}
@@ -167,14 +167,14 @@ export default function Hero() {
         >
           <a
             href="#simulation"
-            className="inline-flex items-center gap-2 px-8 py-3.5 bg-cyber-glow text-cyber-darker font-semibold rounded-xl hover:bg-sky-300 transition-all duration-200 shadow-lg shadow-cyber-glow/25 hover:shadow-cyber-glow/40 btn-animate"
+            className="inline-flex items-center gap-2 px-8 py-4 bg-cyber-glow text-cyber-darker font-semibold rounded-xl hover:bg-sky-300 transition-all duration-300 shadow-xl shadow-cyber-glow/30 hover:shadow-cyber-glow/50 btn-animate"
           >
             <Play className="w-5 h-5" />
             Explore the Journey
           </a>
           <a
             href="#how-it-works"
-            className="inline-flex items-center gap-2 px-8 py-3.5 border border-cyber-border text-cyber-text font-semibold rounded-xl hover:border-cyber-glow/50 hover:text-cyber-glow transition-all duration-200 backdrop-blur-sm hover-lift"
+            className="inline-flex items-center gap-2 px-8 py-4 border border-cyber-border text-cyber-text font-semibold rounded-xl hover:border-cyber-glow/50 hover:text-cyber-glow transition-all duration-300 backdrop-blur-sm hover-lift"
           >
             <Info className="w-5 h-5" />
             How It Works
