@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { motion } from 'framer-motion'
 import { ArrowDown, Play, Info } from 'lucide-react'
 
 function NetworkBackground() {
@@ -119,45 +120,75 @@ export default function Hero() {
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(56,189,248,0.08)_0%,transparent_70%)]" />
 
       <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center">
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-cyber-border bg-cyber-card/50 text-xs text-cyber-glow mb-8 backdrop-blur-sm">
+        <motion.div
+          className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-cyber-border bg-cyber-card/50 text-xs text-cyber-glow mb-8 backdrop-blur-sm"
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+        >
           <span className="w-2 h-2 rounded-full bg-cyber-green animate-pulse" />
           Educational Network Simulation
-        </div>
+        </motion.div>
 
-        <h1 className="text-5xl sm:text-7xl lg:text-8xl font-extrabold tracking-tight mb-4">
+        <motion.h1
+          className="text-5xl sm:text-7xl lg:text-8xl font-extrabold tracking-tight mb-4"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.1 }}
+        >
           <span className="text-white glow-text">INVISIBLE</span>
           <span className="text-cyber-glow glow-text">NET</span>
-        </h1>
+        </motion.h1>
 
-        <p className="text-xl sm:text-2xl text-cyber-glow/80 font-medium mb-6">
+        <motion.p
+          className="text-xl sm:text-2xl text-cyber-glow/80 font-medium mb-6"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+        >
           See the journey your data takes.
-        </p>
+        </motion.p>
 
-        <p className="text-base sm:text-lg text-cyber-muted max-w-2xl mx-auto mb-10 leading-relaxed">
+        <motion.p
+          className="text-base sm:text-lg text-cyber-muted max-w-2xl mx-auto mb-10 leading-relaxed"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.3 }}
+        >
           Every click starts an invisible journey. Watch your data move through routers,
           networks, and servers before the response reaches you.
-        </p>
+        </motion.p>
 
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <motion.div
+          className="flex flex-col sm:flex-row items-center justify-center gap-4"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.4 }}
+        >
           <a
             href="#simulation"
-            className="inline-flex items-center gap-2 px-8 py-3.5 bg-cyber-glow text-cyber-darker font-semibold rounded-xl hover:bg-sky-300 transition-all duration-200 shadow-lg shadow-cyber-glow/25 hover:shadow-cyber-glow/40 hover:scale-105"
+            className="inline-flex items-center gap-2 px-8 py-3.5 bg-cyber-glow text-cyber-darker font-semibold rounded-xl hover:bg-sky-300 transition-all duration-200 shadow-lg shadow-cyber-glow/25 hover:shadow-cyber-glow/40 btn-animate"
           >
             <Play className="w-5 h-5" />
             Explore the Journey
           </a>
           <a
             href="#how-it-works"
-            className="inline-flex items-center gap-2 px-8 py-3.5 border border-cyber-border text-cyber-text font-semibold rounded-xl hover:border-cyber-glow/50 hover:text-cyber-glow transition-all duration-200 backdrop-blur-sm"
+            className="inline-flex items-center gap-2 px-8 py-3.5 border border-cyber-border text-cyber-text font-semibold rounded-xl hover:border-cyber-glow/50 hover:text-cyber-glow transition-all duration-200 backdrop-blur-sm hover-lift"
           >
             <Info className="w-5 h-5" />
             How It Works
           </a>
-        </div>
+        </motion.div>
 
-        <div className="mt-20 animate-float">
+        <motion.div
+          className="mt-20"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.6, delay: 0.6 }}
+        >
           <ArrowDown className="w-6 h-6 mx-auto text-cyber-muted animate-bounce" />
-        </div>
+        </motion.div>
       </div>
     </section>
   )

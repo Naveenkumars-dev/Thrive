@@ -326,7 +326,7 @@ export default function NetworkSimulation({ simulation }) {
           </p>
         </div>
 
-        <div className="glass-card p-6 sm:p-8 mb-8">
+        <div className="glass-card p-6 sm:p-8 mb-8 card-animate animate-fade-in">
           <div className="flex flex-col sm:flex-row gap-4 mb-8">
             <input
               type="text"
@@ -340,7 +340,7 @@ export default function NetworkSimulation({ simulation }) {
             <button
               onClick={handleStartJourney}
               disabled={isRunning && !isPaused}
-              className="px-8 py-3 bg-cyber-glow text-cyber-darker font-bold rounded-xl hover:bg-sky-300 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap btn-glow shadow-lg shadow-cyber-glow/25 hover:shadow-cyber-glow/40 hover:scale-105"
+              className="px-8 py-3 bg-cyber-glow text-cyber-darker font-bold rounded-xl hover:bg-sky-300 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap btn-animate shadow-lg shadow-cyber-glow/25 hover:shadow-cyber-glow/40"
             >
               START JOURNEY
             </button>
@@ -348,7 +348,7 @@ export default function NetworkSimulation({ simulation }) {
 
           <div className="grid lg:grid-cols-3 gap-8">
             <div className="lg:col-span-2">
-              <div className="glass-card p-6 sm:p-8 min-h-[400px] flex flex-col justify-center">
+              <div className="glass-card p-6 sm:p-8 min-h-[400px] flex flex-col justify-center card-animate animate-slide-up stagger-1">
                 <AnimatePresence mode="wait">
                   {isLoading ? (
                     <LoadingState message="Preparing network visualization..." />
@@ -571,11 +571,13 @@ export default function NetworkSimulation({ simulation }) {
             </div>
 
             <div>
-              <StageExplanation
-                activeStage={activeStage}
-                userInput={userInput}
-                isComplete={isComplete}
-              />
+              <div className="glass-card p-6 h-full card-animate animate-slide-up stagger-2">
+                <StageExplanation
+                  activeStage={activeStage}
+                  userInput={userInput}
+                  isComplete={isComplete}
+                />
+              </div>
             </div>
           </div>
         </div>

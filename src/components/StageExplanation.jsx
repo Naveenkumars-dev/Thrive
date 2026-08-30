@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { motion } from 'framer-motion'
 import { ChevronDown, ChevronUp, HelpCircle, Lightbulb, BookOpen } from 'lucide-react'
 
 const stageFacts = {
@@ -62,7 +63,7 @@ export default function StageExplanation({ activeStage, userInput, isComplete })
 
   if (isComplete) {
     return (
-      <div className="glass-card p-6 h-full">
+      <div className="h-full">
         <div className="flex items-center gap-2 mb-4">
           <HelpCircle className="w-5 h-5 text-cyber-green" />
           <h3 className="text-sm font-bold tracking-wider text-cyber-green">
@@ -92,7 +93,7 @@ export default function StageExplanation({ activeStage, userInput, isComplete })
   const stageFact = stageFacts[activeStage?.action]
 
   return (
-    <div className="glass-card p-6 h-full">
+    <div className="h-full">
       <div className="flex items-center gap-2 mb-4">
         <HelpCircle className="w-5 h-5 text-cyber-glow" />
         <h3 className="text-sm font-bold tracking-wider text-cyber-glow">
@@ -149,19 +150,29 @@ export default function StageExplanation({ activeStage, userInput, isComplete })
       </div>
 
       {showTechnical && (
-        <div className="mt-3 p-4 rounded-lg bg-cyber-darker/80 border border-cyber-border">
+        <motion.div
+          className="mt-3 p-4 rounded-lg bg-cyber-darker/80 border border-cyber-border"
+          initial={{ opacity: 0, height: 0 }}
+          animate={{ opacity: 1, height: 'auto' }}
+          transition={{ duration: 0.3 }}
+        >
           <p className="text-sm text-cyber-muted leading-relaxed font-mono">
             {activeStage?.technicalExplanation}
           </p>
-        </div>
+        </motion.div>
       )}
 
       {showTips && stageFact && (
-        <div className="mt-3 p-4 rounded-lg bg-cyber-accent/5 border border-cyber-accent/20">
+        <motion.div
+          className="mt-3 p-4 rounded-lg bg-cyber-accent/5 border border-cyber-accent/20"
+          initial={{ opacity: 0, height: 0 }}
+          animate={{ opacity: 1, height: 'auto' }}
+          transition={{ duration: 0.3 }}
+        >
           <p className="text-sm text-cyber-muted leading-relaxed">
             {stageFact.tip}
           </p>
-        </div>
+        </motion.div>
       )}
     </div>
   )

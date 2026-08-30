@@ -2,17 +2,17 @@ import { motion } from 'framer-motion'
 import { Package, Route, Clock, AlertTriangle, Activity, Zap, Shield, Server } from 'lucide-react'
 
 const statItems = [
-  { key: 'packets', label: 'PACKETS', icon: Package, suffix: '', color: 'cyber-glow' },
-  { key: 'hops', label: 'HOPS', icon: Route, suffix: '', color: 'cyber-accent' },
-  { key: 'latency', label: 'LATENCY', icon: Clock, suffix: ' ms', color: 'cyber-green' },
-  { key: 'packetLoss', label: 'PACKET LOSS', icon: AlertTriangle, suffix: '%', color: 'cyber-pink' },
+  { key: 'packets', label: 'PACKETS', icon: Package, suffix: '', colorClass: 'text-cyber-glow', bgClass: 'bg-cyber-glow' },
+  { key: 'hops', label: 'HOPS', icon: Route, suffix: '', colorClass: 'text-cyber-accent', bgClass: 'bg-cyber-accent' },
+  { key: 'latency', label: 'LATENCY', icon: Clock, suffix: ' ms', colorClass: 'text-cyber-green', bgClass: 'bg-cyber-green' },
+  { key: 'packetLoss', label: 'PACKET LOSS', icon: AlertTriangle, suffix: '%', colorClass: 'text-cyber-pink', bgClass: 'bg-cyber-pink' },
 ]
 
 const additionalStats = [
-  { key: 'bandwidth', label: 'BANDWIDTH', icon: Zap, value: '1.2 Gbps', color: 'cyber-purple' },
-  { key: 'throughput', label: 'THROUGHPUT', icon: Activity, value: '850 Mbps', color: 'cyber-glow' },
-  { key: 'security', label: 'SECURITY', icon: Shield, value: 'ENCRYPTED', color: 'cyber-green' },
-  { key: 'serverLoad', label: 'SERVER LOAD', icon: Server, value: '23%', color: 'cyber-accent' },
+  { key: 'bandwidth', label: 'BANDWIDTH', icon: Zap, value: '1.2 Gbps', colorClass: 'text-cyber-purple' },
+  { key: 'throughput', label: 'THROUGHPUT', icon: Activity, value: '850 Mbps', colorClass: 'text-cyber-glow' },
+  { key: 'security', label: 'SECURITY', icon: Shield, value: 'ENCRYPTED', colorClass: 'text-cyber-green' },
+  { key: 'serverLoad', label: 'SERVER LOAD', icon: Server, value: '23%', colorClass: 'text-cyber-accent' },
 ]
 
 export default function NetworkStats({ stats }) {
@@ -26,13 +26,13 @@ export default function NetworkStats({ stats }) {
           return (
             <motion.div
               key={item.key}
-              className="glass-card p-4 text-center relative overflow-hidden"
+              className="glass-card p-4 text-center relative overflow-hidden card-animate"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: index * 0.1 }}
             >
-              <div className={`absolute top-0 right-0 w-16 h-16 bg-${item.color}/10 rounded-full blur-2xl`} />
-              <Icon className={`w-5 h-5 text-${item.color} mx-auto mb-2 relative z-10`} />
+              <div className={`absolute top-0 right-0 w-16 h-16 ${item.bgClass}/10 rounded-full blur-2xl`} />
+              <Icon className={`w-5 h-5 ${item.colorClass} mx-auto mb-2 relative z-10`} />
               <p className="text-xs text-cyber-muted tracking-wider mb-1 relative z-10">{item.label}</p>
               <p className="text-2xl font-bold font-mono text-white relative z-10">
                 {value}
@@ -43,7 +43,7 @@ export default function NetworkStats({ stats }) {
         })}
       </div>
 
-      <div className="glass-card p-6">
+      <div className="glass-card p-6 card-animate">
         <h3 className="text-sm font-bold text-cyber-glow tracking-wider mb-4">REAL-TIME MONITORING</h3>
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           {additionalStats.map((item, index) => {
@@ -56,7 +56,7 @@ export default function NetworkStats({ stats }) {
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.3 + index * 0.1 }}
               >
-                <Icon className={`w-4 h-4 text-${item.color}`} />
+                <Icon className={`w-4 h-4 ${item.colorClass}`} />
                 <div>
                   <p className="text-[10px] text-cyber-muted tracking-wider">{item.label}</p>
                   <p className="text-sm font-mono font-semibold text-white">{item.value}</p>
@@ -67,7 +67,7 @@ export default function NetworkStats({ stats }) {
         </div>
       </div>
 
-      <div className="glass-card p-4">
+      <div className="glass-card p-4 card-animate">
         <div className="flex items-center justify-between mb-3">
           <span className="text-xs text-cyber-muted tracking-wider">NETWORK STATUS</span>
           <div className="flex items-center gap-2">
