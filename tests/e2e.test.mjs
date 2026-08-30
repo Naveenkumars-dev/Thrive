@@ -37,7 +37,6 @@ async function testNavigation(page) {
     await navLink.click()
     await page.waitForTimeout(600)
 
-    const section = page.locator(`section${link.href.replace('#', '#')}`)
     const heading = page.getByRole('heading', { name: link.heading })
     const headingVisible = await heading.isVisible()
 

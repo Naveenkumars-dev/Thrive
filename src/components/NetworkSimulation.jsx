@@ -1,6 +1,6 @@
 import { useMemo, useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { ArrowDown, ArrowRight, Search, CheckCircle2, Loader2, Shield, Scale, Globe } from 'lucide-react'
+import { ArrowDown, ArrowRight, Search, CheckCircle2, Shield, Scale, Globe } from 'lucide-react'
 import NetworkNode from './NetworkNode'
 import { PacketGroup } from './DataPacket'
 import SimulationControls from './SimulationControls'

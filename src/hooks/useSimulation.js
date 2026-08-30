@@ -22,6 +22,7 @@ export function useSimulation() {
   const speedRef = useRef(1)
   const stageStartRef = useRef(0)
   const remainingRef = useRef(0)
+  const scheduleStageRef = useRef(null)
 
   useEffect(() => {
     speedRef.current = speed
@@ -71,9 +72,13 @@ export function useSimulation() {
       stageIndexRef.current = nextIndex
       setCurrentStage(nextIndex)
       updateStatsForStage(nextIndex)
-      scheduleStage(nextIndex)
+      scheduleStageRef.current(nextIndex)
     }, duration)
   }, [clearTimer, updateStatsForStage])
+
+  useEffect(() => {
+    scheduleStageRef.current = scheduleStage
+  }, [scheduleStage])
 
   const start = useCallback(() => {
     clearTimer()
